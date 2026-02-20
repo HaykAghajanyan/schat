@@ -1,0 +1,13 @@
+.app {
+  display: flex;
+  height: 100vh;
+  background-color: #0e1621;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}

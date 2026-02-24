@@ -26,6 +26,7 @@ export const ChatWindow: React.FC = () => {
     if (activeChat.isGroup) {
       return activeChat.groupName || 'Group Chat';
     }
+
     const otherUser = activeChat.participants.find(p => p.id !== currentUser.id);
     return otherUser?.name || 'Unknown';
   };
@@ -49,7 +50,7 @@ export const ChatWindow: React.FC = () => {
   };
 
   const otherUser = getOtherUser();
-
+  console.log('otherUser', otherUser)
   return (
     <div className="chat-window">
       <div className="chat-window-header">

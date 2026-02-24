@@ -3,10 +3,12 @@ const WS_URL = 'ws://localhost:8080/ws';
 export interface WSIncomingChat {
   type: 'chat';
   message: {
-    id: string | number;
+    id: number;
     sender_id: number;
-    recipient_id?: number;
+    recipient_id: number;
     content: string;
+    is_read: boolean;
+    created_at: string;
     timestamp: string;
   };
 }
@@ -54,9 +56,10 @@ export class WebSocketService {
   }
 
   connect() {
-    this.ws = new WebSocket(`${WS_URL}?token=${this.token}`);
+    const url = `${WS_URL}?token=${this.token}`;
+    this.ws = new WebSocket(url);
 
-    this.ws.onopen = () => this.onConnectionChange(true);
+    this.ws.onopen = () => { console.log('WS opened'); this.onConnectionChange(true); };
 
     this.ws.onmessage = (event) => {
       try {
@@ -65,9 +68,6 @@ export class WebSocketService {
         // ignore malformed messages
       }
     };
-
-    this.ws.onerror = () => this.onConnectionChange(false);
-    this.ws.onclose = () => this.onConnectionChange(false);
   }
 
   send(message: WSOutgoingMessage) {

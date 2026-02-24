@@ -98,6 +98,70 @@
   background-color: #4070a8;
 }
 
+.user-search-panel {
+  padding: 8px 12px;
+  background-color: #17212b;
+  border-bottom: 1px solid #0e1621;
+  position: relative;
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #17212b;
+  border: 1px solid #0e1621;
+  border-top: none;
+  z-index: 10;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.search-hint {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #6c7883;
+  text-align: center;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.search-result-item:hover {
+  background-color: #1c2733;
+}
+
+.search-result-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.search-result-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-result-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.search-result-username {
+  font-size: 12px;
+  color: #6c7883;
+}
+
 .chat-list-search {
   padding: 10px 12px;
   background-color: #17212b;

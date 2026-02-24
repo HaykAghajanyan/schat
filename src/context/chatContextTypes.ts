@@ -20,7 +20,8 @@ export interface ChatContextType {
   sendTypingIndicator: () => void;
   markAsRead: (chatId: string) => void;
   dismissNotification: (notificationId: string) => void;
-  startChat: (recipientId: string) => void;
+  startChat: (recipientId: string, userInfo?: User) => void;
+  searchUsers: (query: string) => Promise<User[]>;
 }
 
 export const ChatContext = createContext<ChatContextType | undefined>(undefined);
